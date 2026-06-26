@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RosterPilot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #14080a;
+      color: white;
+    }
+
+    header {
+      background: #2a0f14;
+      padding: 12px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff3b3b;
+    }
+
+    .container {
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px;
+      background: #ff3b3b;
+      border: none;
+      color: white;
+      margin: 5px 0;
+      width: 100%;
+      font-weight: bold;
+    }
+
+    .player {
+      background: #2a0f14;
+      padding: 10px;
+      margin: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .drafted {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    .green {
+      color: #39ff14;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>RosterPilot</header>
+
+<div class="container">
+  <h3>Draft Board</h3>
+  <div id="players"></div>
+</div>
+
+<script>
+const players = [
+  "Christian McCaffrey",
+  "Tyreek Hill",
+  "Ja'Marr Chase",
+  "CeeDee Lamb",
+  "Josh Allen",
+  "Patrick Mahomes",
+  "Breece Hall",
+  "Bijan Robinson",
+  "Amon-Ra St. Brown"
+];
+
+const container = document.getElementById("players");
+
+players.forEach(name => {
+  const div = document.createElement("div");
+  div.className = "player";
+  div.innerHTML = `<span>${name}</span><span class='green'>Tap</span>`;
+
+  div.onclick = () => {
+    div.classList.toggle("drafted");
+    save(name);
+  };
+
+  container.appendChild(div);
+});
+
+function save(name) {
+  console.log("Drafted:", name);
+}
+</script>
+
+</body>
+</html>
